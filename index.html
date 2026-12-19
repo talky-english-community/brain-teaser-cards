@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Kartu Brain Teaser</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--surface:#fff;--muted:#f5f5f4;--text:#111;--sub:#737373;--border:#e5e5e5;--accent:#111;--on-accent:#fff;--shadow:none}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--surface:#171717;--muted:#1f1f1f;--text:#f5f5f5;--sub:#a3a3a3;--border:#2e2e2e;--accent:#f5f5f5;--on-accent:#111;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:560px;margin:0 auto;padding:18px 16px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
+h1{font-size:22px;margin:0;line-height:1.15}
+.sub{color:var(--sub);font-size:14px;margin-top:4px}
+.reset{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 12px;font:inherit;font-weight:650;cursor:pointer}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sets button{padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:750;cursor:pointer}
+.sets button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.progress{height:4px;background:var(--muted);border-radius:999px;overflow:hidden;margin:10px 0 14px}
+.progress div{height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.card:active{cursor:grabbing}.swipe{text-align:center;color:var(--sub);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.stage{background:var(--muted);border:1px solid var(--border);border-radius:16px;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 16px;margin-top:12px;overflow:hidden}
+.puzzle{font-weight:850;letter-spacing:.04em;line-height:1.3}
+.answer{text-align:center;font-size:24px;font-weight:800;line-height:1.3;margin:16px 0 0;min-height:32px}
+.row{display:flex;margin-top:12px}.row button{flex:1}button:disabled{opacity:.45;cursor:default}
+button.action{padding:13px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:750;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.dots{text-align:center;color:var(--sub);letter-spacing:.25em;font-size:12px;margin-top:12px;word-break:break-all}
+footer{color:var(--sub);font-size:13px;text-align:center;margin-top:16px;line-height:1.5}
+.line{display:block;width:230px;height:4px;background:var(--text);margin:14px auto;border-radius:2px}
+.arrow{color:var(--accent);font-weight:900}
+.count span{display:inline-block;font-size:42px;margin:0 4px}
+.shard{display:inline-block;background:var(--surface);border:2px solid var(--text);padding:12px 9px;margin:0 4px;font-size:38px;line-height:1}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:22px;vertical-align:middle;margin-left:16px}
+.stairs{display:inline-block;text-align:left;font-size:34px}
+.stair{display:block;width:150px;border-bottom:5px solid var(--text);padding:0 8px 6px;margin-top:18px}
+.split-line{display:inline-block;width:0;height:92px;border-left:5px dashed var(--accent);vertical-align:middle;margin:0 18px}
+.drawn-box{display:inline-block;width:150px;height:110px;border:4px solid var(--text);border-radius:6px;vertical-align:middle;margin-left:22px;background:var(--surface)}
+.ground{display:inline-block;border-bottom:4px solid var(--text);padding:0 18px 8px}
+.in-pill{display:inline-block;border:3px solid var(--accent);border-radius:999px;padding:2px 10px;margin:0 6px;color:var(--accent);vertical-align:middle}
+.falling{display:inline-block;height:165px;padding-top:6px}
+.falling span{display:inline-block;font-size:42px;margin:0 5px}
+.turn-wrap{position:relative;display:inline-block;width:230px;height:170px}
+.turn-wrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.turn-word{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) rotate(32deg);font-size:42px}
+@media(max-width:420px){.drawn-box{width:112px;height:92px;margin-left:14px}.stairs{font-size:30px}.stair{width:128px}.shard{font-size:32px;padding:10px 7px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Kartu Brain Teaser</h1>
+      <div class="sub">Tebak frasa bahasa Inggris dari susunan katanya.</div>
+    </div>
+    <button class="reset" id="reset" type="button">Ulang</button>
+  </header>
+
+  <div class="sets" id="sets"></div>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+
+  <section class="card" id="card">
+    <div class="meta"><span id="where"></span><span id="score"></span></div>
+    <div class="stage"><div class="puzzle" id="puzzle"></div></div>
+    <p class="answer" id="answer"></p>
+    <div class="row">
+      <button class="action primary" id="reveal" type="button">Reveal answer</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="swipe">‹ Swipe ›</div>
+  </section>
+
+  <footer>Progres tersimpan di HP ini. Setelah dipasang, kartu bisa dibuka tanpa internet.</footer>
+</main>
+
+<script>
+const SETS = [
+{
+  name: "Set 1",
+  puzzles: [
+    {html:'<span style="font-size:42px;vertical-align:middle">OUT</span><span class="drawn-box" aria-label="gambar kotak"></span>',answer:'Out of the box',accept:['out of the box','out of box']},
+    {html:'<span style="font-size:40px">NO<span class="in-pill">IN</span>WHERE</span>',answer:'In the middle of nowhere'},
+    {html:'<span style="display:inline-block;font-size:40px;line-height:1.25">HEAD<br><span style="font-size:30px">↷</span><br>HEELS</span>',answer:'Head over heels'},
+    {html:'<span class="falling"><span style="transform:translateY(0) rotate(-14deg)">F</span><span style="transform:translateY(22px) rotate(20deg)">A</span><span style="transform:translateY(48px) rotate(-26deg)">L</span><span style="transform:translateY(76px) rotate(32deg)">L</span><span style="transform:translateY(102px) rotate(-20deg)">I</span><span style="transform:translateY(126px) rotate(24deg)">N</span><span style="transform:translateY(148px) rotate(-34deg)">G</span></span>',answer:'Falling apart',accept:['falling apart']},
+    {html:'<span style="font-size:42px">KCAB&nbsp;BACK</span>',answer:'Back to back',accept:['back to back']},
+    {html:'<span style="display:inline-block;text-align:left;font-size:36px"><span style="display:inline-block;padding-left:42px">THOUGHTS</span><br><span class="arrow">→</span>&nbsp;THOUGHTS</span>',answer:'Second thoughts',accept:['second thoughts','second thought']},
+    {html:'<span style="font-size:38px"><span class="ground">GROUND</span><br><span style="display:inline-block;margin-top:16px">6 FEET</span></span>',answer:'Six feet underground',accept:['six feet underground','6 feet underground','six feet under ground']},
+    {html:'<span style="font-size:38px">MIL<span style="text-decoration:underline;text-underline-offset:7px">ONE</span>LION</span>',answer:'One in a million',accept:['one in a million']},
+    {html:'<span style="font-size:42px">SFEELIGN</span>',answer:'Mixed feelings',accept:['mixed feelings']},
+    {html:'<span class="turn-wrap"><svg viewBox="0 0 230 170" aria-hidden="true"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"></path></marker></defs><path d="M42 118 A78 68 0 1 1 188 118" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"></path></svg><span class="turn-word">POINT</span></span>',answer:'Turning point',accept:['turning point','a turning point']}
+  ]
+},
+{
+  name: "Set 2",
+  puzzles: [
+    {html:'<span><span class="line"></span><span style="font-size:40px">READING</span><span class="line"></span></span>',answer:'Reading between the lines',accept:['reading between the lines','read between the lines']},
+    {html:'<span><span class="shard" style="transform:rotate(-7deg) translateY(-5px);clip-path:polygon(4% 0,100% 10%,90% 100%,0 86%)">PR</span><span class="shard" style="transform:rotate(6deg) translateY(9px);clip-path:polygon(0 12%,94% 0,100% 88%,8% 100%)">OM</span><span class="shard" style="transform:rotate(-5deg) translateY(-3px);clip-path:polygon(8% 0,100% 14%,88% 100%,0 82%)">IS</span><span class="shard" style="transform:rotate(9deg) translateY(11px);clip-path:polygon(0 8%,92% 0,100% 92%,10% 100%)">E</span></span>',answer:'Broken promise',accept:['broken promise']},
+    {html:'<span><span style="font-size:22px">o</span><span style="font-size:42px">L</span><span style="font-size:68px">D</span></span>',answer:'Growing old',accept:['growing old']},
+    {html:'<span class="stairs"><span class="stair" style="margin-left:0">STEP</span><span class="stair" style="margin-left:72px">STEP</span><span class="stair" style="margin-left:144px">STEP</span></span>',answer:'Step by step',accept:['step by step']},
+    {html:'<span style="font-size:42px">MIND<span class="line"></span>MATTER</span>',answer:'Mind over matter',accept:['mind over matter']},
+    {html:'<span style="font-size:38px">TROUBLE<br>TROUBLE</span><span class="badge">×2</span>',answer:'Double trouble',accept:['double trouble']},
+    {html:'<span style="font-size:44px"><span style="display:inline-block;transform:translateY(-10px)">SEC</span><span class="split-line"></span><span style="display:inline-block;transform:translateY(10px)">OND</span></span>',answer:'Split second',accept:['split second','a split second']},
+    {html:'<span style="display:inline-block;font-size:48px;transform:rotate(180deg)">DOWN</span>',answer:'Upside down',accept:['upside down']},
+    {html:'<span><span style="font-size:30px;letter-spacing:0">TIIIIIIIMMMMEEEEE</span><br><span style="display:inline-block;margin-top:20px;font-size:34px">NO <s>SEE</s></span></span>',answer:'Long time no see'},
+    {html:'<span class="count"><span style="transform:translateY(0)">C</span><span style="transform:translateY(18px)">O</span><span style="transform:translateY(36px)">U</span><span style="transform:translateY(54px)">N</span><span style="transform:translateY(72px)">T</span><span class="arrow" style="transform:translateY(88px)">↓</span></span>',answer:'Countdown',accept:['countdown','count down']}
+  ]
+}
+];
+
+const KEY = "kartu-brain-teaser-v2";
+let state = load();
+function load(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if(saved && SETS[saved.set]) return saved;
+  }catch(e){}
+  return {set:0,index:0,revealed:false,solved:{}};
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); render(); }
+const $ = id => document.getElementById(id);
+function solvedList(){ return state.solved[state.set] || []; }
+
+function render(){
+  const set = SETS[state.set];
+  const p = set.puzzles[state.index];
+  const solved = solvedList();
+
+  $("sets").innerHTML = SETS.map((s,i)=>
+    `<button type="button" data-set="${i}" class="${i===state.set?'active':''}">${s.name}</button>`
+  ).join("");
+  document.querySelectorAll("[data-set]").forEach(btn=>{
+    btn.onclick=()=>{
+      state.set = Number(btn.dataset.set);
+      state.index = 0;
+      state.revealed = false;
+      save();
+    };
+  });
+
+  $("bar").style.width = (solved.length / set.puzzles.length * 100) + "%";
+  $("where").textContent = set.name + " · Kartu " + (state.index+1) + " dari " + set.puzzles.length;
+  $("score").textContent = solved.length + " dilihat";
+  $("puzzle").innerHTML = p.html;
+  $("answer").textContent = state.revealed ? p.answer : "";
+  $("reveal").disabled = state.revealed;
+  $("reveal").textContent = state.revealed ? "Answer revealed" : "Reveal answer";
+  $("dots").textContent = set.puzzles.map((_,i)=>solved.includes(i)?"●":(i===state.index?"◉":"○")).join("");
+}
+
+$("reveal").onclick = () => {
+  const solved = solvedList();
+  if(!solved.includes(state.index)) state.solved[state.set] = [...solved, state.index];
+  state.revealed = true;
+  save();
+};
+function goNext(){
+  const total = SETS[state.set].puzzles.length;
+  state.index = state.index === total-1 ? 0 : state.index+1;
+  state.revealed = false;
+  save();
+}
+function goBack(){
+  if(state.index === 0) return;
+  state.index--;
+  state.revealed = false;
+  save();
+}
+let swipeStart = null;
+const card = $("card");
+card.addEventListener("pointerdown", e => {
+  if(e.target.closest("button")) return;
+  swipeStart = {x:e.clientX, y:e.clientY};
+});
+card.addEventListener("pointerup", e => {
+  if(!swipeStart) return;
+  const dx = e.clientX - swipeStart.x;
+  const dy = e.clientY - swipeStart.y;
+  swipeStart = null;
+  if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+  if(dx < 0) goNext(); else goBack();
+});
+card.addEventListener("pointercancel", () => { swipeStart = null; });
+$("reset").onclick = () => {
+  state = {set:state.set,index:0,revealed:false,solved:{}};
+  save();
+};
+
+render();
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
