@@ -1,44 +1,45 @@
-# Kartu Brain Teaser — cara pasang
+# Brain Teaser Cards — how to install
 
-Halaman ini berisi kartu brain teaser kata bahasa Inggris dalam satu layar HP.
+This page has English word brain teaser cards for phones, tablets, laptops and PCs.
 
-Isi: 2 set × 10 kartu = 20 kartu.
+Content: 6 rounds × 10 cards = 60 cards.
 
-Pilih **Set 1** atau **Set 2** dari tombol di bagian atas. Geser kartu ke kiri untuk kartu berikutnya, ke kanan untuk kembali. Setelah siswa menebak, ketuk **Reveal answer** untuk menampilkan jawabannya saja.
+Pick **Round 1** to **Round 6** from the buttons at the top. If the round buttons do not fit, scroll the button bar sideways. Swipe the card left for the next card, or right to go back. You can also use the **‹ Back** and **Next ›** buttons. On a computer, the left and right arrow keys move between cards. After students guess, tap **Reveal answer** to show only the answer.
 
-Progres dan skor disimpan di HP (localStorage). Setelah dipasang, halaman bisa dibuka tanpa internet.
+On wide screens, the layout widens automatically (wide view) for laptops and PCs. On a phone turned sideways (landscape), the card splits in two columns so the Reveal and Back/Next buttons fit on one screen. Progress and score are saved on the device (localStorage). Reset asks for confirmation before it clears progress in all rounds. After install, the page opens without internet.
 
-## Langkah pasang ke GitHub Pages (sekali saja)
+## Install to GitHub Pages (one time only)
 
-1. Buat repo baru di GitHub, contoh: `kartu-brain-teaser`. Pilih **Public**.
-2. Klik **Add file → Upload files**. Unggah semua file di folder ini:
+1. Create a new repo on GitHub, for example: `kartu-brain-teaser`. Choose **Public**.
+2. Click **Add file → Upload files**. Upload all files in this folder:
    - `index.html`
    - `manifest.webmanifest`
    - `sw.js`
    - `icon-192.png`
    - `icon-512.png`
-   - `README.md` (boleh dilewati)
-3. Klik **Commit changes**.
-4. Buka **Settings → Pages**. Di bagian **Branch**, pilih `main` dan folder `/ (root)`. Klik **Save**.
-5. Tunggu 1–2 menit. Alamatnya muncul di halaman itu:
+   - `logo.webp`
+   - `README.md` (optional)
+3. Click **Commit changes**.
+4. Open **Settings → Pages**. Under **Branch**, pick `main` and the `/ (root)` folder. Click **Save**.
+5. Wait 1–2 minutes. The address shows on that page:
 
-   `https://NAMA-AKUN.github.io/kartu-brain-teaser/`
+   `https://YOUR-USERNAME.github.io/kartu-brain-teaser/`
 
-6. Buka alamat itu di Chrome di HP. Tunggu sampai halaman terbuka penuh.
-7. Chrome → menu titik tiga → **Tambahkan ke layar utama** (Add to Home screen).
+6. Open that address in Chrome on your phone. Wait until the page loads fully.
+7. Chrome → three-dot menu → **Add to Home screen**.
 
-   Di iPhone: Safari → ikon Bagikan → **Add to Home Screen**.
+   On iPhone: Safari → Share icon → **Add to Home Screen**.
 
-Setelah langkah 6, halaman tersimpan di HP dan bisa dibuka tanpa internet.
+After step 6, the page is stored on the phone and opens without internet.
 
-## Kalau alamat dibuka tapi yang muncul teks kode
+## If the address opens but shows code text
 
-File `index.html` harus ada di halaman paling atas repo, bukan di dalam subfolder.
+The file `index.html` must be in the top level of the repo, not inside a subfolder.
 
-## Mengubah isi
+## Changing the content
 
-Semua kartu ada di `index.html`, di bagian `const SETS = [...]` di dalam tag `<script>`.
+All cards are in `index.html`, in the `const SETS = [...]` part inside the `<script>` tag. Each card has `html` (the picture), `answer` (the text shown on Reveal), and `accept` (lowercase phrases accepted as correct answers). Note: the `accept` lists are stored but no code checks typed answers yet.
 
-Setelah diganti, naikkan versi cache di `sw.js`: `kartu-brain-teaser-v8` menjadi `kartu-brain-teaser-v9` (dan seterusnya).
+After you change content, raise the cache version in `sw.js`: `kartu-brain-teaser-v20` to `kartu-brain-teaser-v21` (and so on).
 
-Kalau tidak, HP masih memakai versi lama.
+If you do not, the phone keeps using the old version.

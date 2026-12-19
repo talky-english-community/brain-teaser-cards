@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
-<title>Kartu Brain Teaser</title>
+<title>Brain Teaser Cards</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -14,20 +14,24 @@
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
 main{max-width:560px;margin:0 auto;padding:18px 16px 28px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.brand{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:14px;padding:7px 12px;margin:2px 0 12px}
+.logo{display:block;width:150px;height:auto}
 h1{font-size:22px;margin:0;line-height:1.15}
 .sub{color:var(--sub);font-size:14px;margin-top:4px}
 .reset{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 12px;font:inherit;font-weight:650;cursor:pointer}
-.sets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.sets button{padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:750;cursor:pointer}
+.sets{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sets::-webkit-scrollbar{display:none}
+.sets button{flex:1 0 66px;padding:12px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:750;cursor:pointer;white-space:nowrap}
 .sets button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .progress{height:4px;background:var(--muted);border-radius:999px;overflow:hidden;margin:10px 0 14px}
 .progress div{height:100%;background:var(--accent);width:0;transition:width .25s}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.card:active{cursor:grabbing}.swipe{text-align:center;color:var(--sub);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .28s ease,opacity .28s ease;will-change:transform,opacity}.card:active{cursor:grabbing}.card.dragging{transition:none}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.progress div{transition:none}}.swipe{text-align:center;color:var(--sub);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
 .meta{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .stage{background:var(--muted);border:1px solid var(--border);border-radius:16px;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 16px;margin-top:12px;overflow:hidden}
 .puzzle{font-weight:850;letter-spacing:.04em;line-height:1.3}
 .answer{text-align:center;font-size:24px;font-weight:800;line-height:1.3;margin:16px 0 0;min-height:32px}
-.row{display:flex;margin-top:12px}.row button{flex:1}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}.row.nav{margin-top:10px}button:disabled{opacity:.45;cursor:default}
 button.action{padding:13px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:750;cursor:pointer}
 button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .dots{text-align:center;color:var(--sub);letter-spacing:.25em;font-size:12px;margin-top:12px;word-break:break-all}
@@ -49,16 +53,20 @@ footer{color:var(--sub);font-size:13px;text-align:center;margin-top:16px;line-he
 .turn-wrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .turn-word{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) rotate(32deg);font-size:42px}
 @media(max-width:420px){.drawn-box{width:112px;height:92px;margin-left:14px}.stairs{font-size:30px}.stair{width:128px}.shard{font-size:32px;padding:10px 7px}}
+@media(min-width:700px){main{max-width:920px;padding:28px 28px 36px}h1{font-size:28px}.sub{font-size:16px}.sets button{padding:14px 10px;font-size:16px}.card{padding:26px;border-radius:24px}.stage{min-height:430px;padding:36px 28px}.puzzle{transform:scale(1.35)}.answer{font-size:30px;min-height:40px}button.action{padding:16px;font-size:17px}.meta{font-size:14px}}
+@media(min-width:1100px){main{max-width:1180px;padding:34px 36px 42px}h1{font-size:32px}.stage{min-height:530px}.puzzle{transform:scale(1.6)}.answer{font-size:34px;min-height:46px}}
+@media(min-width:700px) and (max-height:500px){main{padding:10px 20px 12px}h1{font-size:20px}.sub{display:none}header{margin:0 0 8px}.sets{margin-bottom:8px}.sets button{padding:9px 8px;font-size:15px}.progress{margin:8px 0 10px}footer,.swipe{display:none}.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:16px;padding:12px;border-radius:18px}.card>*{min-width:0}.meta{grid-column:1/-1;grid-row:1;font-size:12px}.stage{grid-column:1;grid-row:2/span 4;min-height:150px;padding:10px 14px;margin-top:8px;align-self:stretch}.puzzle{transform:none}.answer{grid-column:2;grid-row:2;font-size:22px;line-height:1.2;min-height:0;margin:10px 0 0}.row{grid-column:2;grid-row:3;margin-top:8px;gap:6px}.dots{grid-column:2;grid-row:4;margin-top:8px}.row.nav{grid-column:2;grid-row:5;margin-top:6px}button.action{padding:10px 12px;font-size:15px}}
 </style>
 </head>
 <body>
 <main>
+  <div class="brand"><img class="logo" src="logo.webp" alt="Talky — Talk More. Grow More." width="640" height="404"></div>
   <header>
     <div>
-      <h1>Kartu Brain Teaser</h1>
-      <div class="sub">Tebak frasa bahasa Inggris dari susunan katanya.</div>
+      <h1>Brain Teaser Cards</h1>
+      <div class="sub">Guess the English phrase from the word picture.</div>
     </div>
-    <button class="reset" id="reset" type="button">Ulang</button>
+    <button class="reset" id="reset" type="button">Reset</button>
   </header>
 
   <div class="sets" id="sets"></div>
@@ -72,31 +80,35 @@ footer{color:var(--sub);font-size:13px;text-align:center;margin-top:16px;line-he
       <button class="action primary" id="reveal" type="button">Reveal answer</button>
     </div>
     <div class="dots" id="dots"></div>
+    <div class="row nav">
+      <button class="action" id="back" type="button">‹ Back</button>
+      <button class="action" id="next" type="button">Next ›</button>
+    </div>
     <div class="swipe">‹ Swipe ›</div>
   </section>
 
-  <footer>Progres tersimpan di HP ini. Setelah dipasang, kartu bisa dibuka tanpa internet.</footer>
+  <footer>Progress is saved on this device. Once installed, the cards open without internet.</footer>
 </main>
 
 <script>
 const SETS = [
 {
-  name: "Set 1",
+  name: "Round 1",
   puzzles: [
-    {html:'<span style="font-size:42px;vertical-align:middle">OUT</span><span class="drawn-box" aria-label="gambar kotak"></span>',answer:'Out of the box',accept:['out of the box','out of box']},
-    {html:'<span style="font-size:40px">NO<span class="in-pill">IN</span>WHERE</span>',answer:'In the middle of nowhere'},
-    {html:'<span style="display:inline-block;font-size:40px;line-height:1.25">HEAD<br><span style="font-size:30px">↷</span><br>HEELS</span>',answer:'Head over heels'},
+    {html:'<span style="font-size:42px;vertical-align:middle">OUT</span><span class="drawn-box" aria-label="a square box"></span>',answer:'Out of the box',accept:['out of the box','out of box']},
+    {html:'<span style="font-size:40px">NO<span class="in-pill">IN</span>WHERE</span>',answer:'In the middle of nowhere',accept:['in the middle of nowhere','middle of nowhere']},
+    {html:'<span style="display:inline-block;font-size:40px;line-height:1.25">HEAD<br><span style="font-size:30px">↷</span><br>HEELS</span>',answer:'Head over heels',accept:['head over heels']},
     {html:'<span class="falling"><span style="transform:translateY(0) rotate(-14deg)">F</span><span style="transform:translateY(22px) rotate(20deg)">A</span><span style="transform:translateY(48px) rotate(-26deg)">L</span><span style="transform:translateY(76px) rotate(32deg)">L</span><span style="transform:translateY(102px) rotate(-20deg)">I</span><span style="transform:translateY(126px) rotate(24deg)">N</span><span style="transform:translateY(148px) rotate(-34deg)">G</span></span>',answer:'Falling apart',accept:['falling apart']},
     {html:'<span style="font-size:42px">KCAB&nbsp;BACK</span>',answer:'Back to back',accept:['back to back']},
     {html:'<span style="display:inline-block;text-align:left;font-size:36px"><span style="display:inline-block;padding-left:42px">THOUGHTS</span><br><span class="arrow">→</span>&nbsp;THOUGHTS</span>',answer:'Second thoughts',accept:['second thoughts','second thought']},
     {html:'<span style="font-size:38px"><span class="ground">GROUND</span><br><span style="display:inline-block;margin-top:16px">6 FEET</span></span>',answer:'Six feet underground',accept:['six feet underground','6 feet underground','six feet under ground']},
     {html:'<span style="font-size:38px">MIL<span style="text-decoration:underline;text-underline-offset:7px">ONE</span>LION</span>',answer:'One in a million',accept:['one in a million']},
-    {html:'<span style="font-size:42px">SFEELIGN</span>',answer:'Mixed feelings',accept:['mixed feelings']},
+    {html:'<span style="display:inline-block;text-align:center;line-height:1.15"><span style="display:block;font-size:24px;font-weight:850;letter-spacing:.3em;color:#38bdf8">COLD</span><span style="display:block;font-size:46px;color:#0284c7">FEET</span></span>',answer:'Cold feet',accept:['cold feet']},
     {html:'<span class="turn-wrap"><svg viewBox="0 0 230 170" aria-hidden="true"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"></path></marker></defs><path d="M42 118 A78 68 0 1 1 188 118" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"></path></svg><span class="turn-word">POINT</span></span>',answer:'Turning point',accept:['turning point','a turning point']}
   ]
 },
 {
-  name: "Set 2",
+  name: "Round 2",
   puzzles: [
     {html:'<span><span class="line"></span><span style="font-size:40px">READING</span><span class="line"></span></span>',answer:'Reading between the lines',accept:['reading between the lines','read between the lines']},
     {html:'<span><span class="shard" style="transform:rotate(-7deg) translateY(-5px);clip-path:polygon(4% 0,100% 10%,90% 100%,0 86%)">PR</span><span class="shard" style="transform:rotate(6deg) translateY(9px);clip-path:polygon(0 12%,94% 0,100% 88%,8% 100%)">OM</span><span class="shard" style="transform:rotate(-5deg) translateY(-3px);clip-path:polygon(8% 0,100% 14%,88% 100%,0 82%)">IS</span><span class="shard" style="transform:rotate(9deg) translateY(11px);clip-path:polygon(0 8%,92% 0,100% 92%,10% 100%)">E</span></span>',answer:'Broken promise',accept:['broken promise']},
@@ -106,8 +118,68 @@ const SETS = [
     {html:'<span style="font-size:38px">TROUBLE<br>TROUBLE</span><span class="badge">×2</span>',answer:'Double trouble',accept:['double trouble']},
     {html:'<span style="font-size:44px"><span style="display:inline-block;transform:translateY(-10px)">SEC</span><span class="split-line"></span><span style="display:inline-block;transform:translateY(10px)">OND</span></span>',answer:'Split second',accept:['split second','a split second']},
     {html:'<span style="display:inline-block;font-size:48px;transform:rotate(180deg)">DOWN</span>',answer:'Upside down',accept:['upside down']},
-    {html:'<span><span style="font-size:30px;letter-spacing:0">TIIIIIIIMMMMEEEEE</span><br><span style="display:inline-block;margin-top:20px;font-size:34px">NO <s>SEE</s></span></span>',answer:'Long time no see'},
+    {html:'<span><span style="font-size:30px;letter-spacing:0">TIIIIIIIMMMMEEEEE</span><br><span style="display:inline-block;margin-top:20px;font-size:34px">NO <s>SEE</s></span></span>',answer:'Long time no see',accept:['long time no see']},
     {html:'<span class="count"><span style="transform:translateY(0)">C</span><span style="transform:translateY(18px)">O</span><span style="transform:translateY(36px)">U</span><span style="transform:translateY(54px)">N</span><span style="transform:translateY(72px)">T</span><span class="arrow" style="transform:translateY(88px)">↓</span></span>',answer:'Countdown',accept:['countdown','count down']}
+  ]
+},
+{
+  name: "Round 3",
+  puzzles: [
+    {html:'<span style="font-size:96px;letter-spacing:.01em">DEAL</span>',answer:'Big deal',accept:['big deal','a big deal']},
+    {html:'<span style="font-size:13px;letter-spacing:.22em">TALK</span>',answer:'Small talk',accept:['small talk']},
+    {html:'<span style="display:inline-block;font-size:42px;line-height:1.35">MAN<br><span class="line" style="width:190px;margin:10px auto"></span>BOARD</span>',answer:'Man overboard',accept:['man overboard']},
+    {html:'<span style="font-size:48px"><span style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:28px;vertical-align:middle;margin-right:16px">1st</span>AID</span>',answer:'First aid',accept:['first aid']},
+    {html:'<span style="position:relative;display:inline-block;width:250px;height:130px"><svg viewBox="0 0 250 130" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="72" cy="72" r="34" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="4"></circle><circle cx="178" cy="72" r="34" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="4"></circle><circle cx="125" cy="52" r="42" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="4"></circle><ellipse cx="125" cy="88" rx="98" ry="26" fill="#e0f2fe"></ellipse><path d="M30 88 A98 26 0 0 0 220 88" fill="none" stroke="#7dd3fc" stroke-width="4"></path></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;letter-spacing:.05em;color:#0c4a6e">HEAD</span></span>',answer:'Head in the clouds',accept:['head in the clouds','head in clouds']},
+    {html:'<span style="display:inline-block;font-size:42px;line-height:1.45">DEATH<br>LIFE</span>',answer:'Life after death',accept:['life after death']},
+    {html:'<span style="display:inline-block;text-align:center"><span class="arrow" style="display:block;font-size:34px;line-height:1">↑</span><span style="display:block;font-size:44px;margin-top:8px">CHAIR</span><span class="line" style="width:190px;margin-top:34px"></span></span>',answer:'High chair',accept:['high chair','a high chair']},
+    {html:'<span style="font-size:44px"><span style="display:inline-block;transform:translateY(0)">T</span><span style="display:inline-block;transform:translateY(18px)">O</span><span style="display:inline-block;transform:translateY(36px)">W</span><span style="display:inline-block;transform:translateY(54px)">N</span><span class="arrow" style="display:inline-block;transform:translateY(70px)">↓</span></span>',answer:'Downtown',accept:['downtown','down town']},
+    {html:'<span style="display:inline-block;font-size:44px;line-height:1.35">STAND<br><span style="font-size:38px">I</span></span>',answer:'I understand',accept:['i understand','understand']},
+    {html:'<span style="display:inline-block;text-align:center"><span style="display:block;font-size:42px">SUN</span><span class="arrow" style="display:block;font-size:32px;line-height:1.1">↑</span><span class="line" style="width:210px;margin-top:8px"></span></span>',answer:'Sunrise',accept:['sunrise','sun rise']}
+  ]
+},
+{
+  name: "Round 4",
+  puzzles: [
+    {html:'<span style="font-size:48px;letter-spacing:.04em">ASL<span style="opacity:.22">EEP</span></span>',answer:'Half asleep',accept:['half asleep']},
+    {html:'<span style="display:inline-block;position:relative;width:220px;height:82px;font-size:56px;letter-spacing:.04em"><span style="position:absolute;inset:0;clip-path:inset(0 0 50% 0);transform:translate(-5px,-6px)">PRICE</span><span style="position:absolute;inset:0;clip-path:inset(50% 0 0 0);transform:translate(7px,8px)">PRICE</span></span>',answer:'Half price',accept:['half price']},
+    {html:'<span style="display:inline-block;width:250px;text-align:right"><span style="display:block;font-size:38px;margin-bottom:18px">MINUTE</span><span style="display:block;height:5px;background:var(--text);border-radius:3px;position:relative"><span style="position:absolute;left:0;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--text)"></span><span style="position:absolute;right:0;top:-8px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></span></span></span>',answer:'Last minute',accept:['last minute','the last minute']},
+    {html:'<span style="display:inline-block;position:relative;padding:34px 28px 18px;border-left:5px solid var(--text);border-right:5px solid var(--text);border-bottom:5px solid var(--text);border-radius:0 0 18px 18px"><span style="position:absolute;left:-8px;top:8px;width:170px;height:5px;background:var(--accent);border-radius:3px;transform:rotate(-24deg);transform-origin:left center"></span><span style="font-size:48px;letter-spacing:.08em">MIND</span></span>',answer:'Open mind',accept:['open mind','an open mind']},
+    {html:'<span style="display:inline-block;font-size:44px;line-height:1.4">COVER<br>UNDER</span>',answer:'Undercover',accept:['undercover','under cover']},
+    {html:'<span style="font-size:48px">CAKE<span style="display:inline-block;width:54px;height:54px;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:middle;margin-left:24px;transform:rotate(8deg)"></span></span>',answer:'Piece of cake',accept:['piece of cake','a piece of cake']},
+    {html:'<svg viewBox="0 0 260 205" aria-hidden="true" style="display:block;width:250px;max-width:100%;height:auto;overflow:visible"><polygon points="55,72 128,34 202,72 128,110" fill="#dff4ff" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"></polygon><polygon points="55,72 128,110 128,188 55,150" fill="#bae6fd" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"></polygon><polygon points="202,72 128,110 128,188 202,150" fill="#93d8fb" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"></polygon><path d="M128 52 L112 78 L136 94 L118 124 L140 156" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round"></path><path d="M120 88 L82 104 M130 118 L172 132 M122 140 L88 154" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"></path><polygon points="34,176 58,158 62,184" fill="#bae6fd" stroke="#7dd3fc" stroke-width="3"></polygon><polygon points="202,174 228,158 226,188" fill="#dff4ff" stroke="#7dd3fc" stroke-width="3"></polygon><g transform="translate(196 8) rotate(38)"><rect x="-8" y="8" width="16" height="66" rx="7" fill="var(--text)"></rect><rect x="-38" y="-16" width="76" height="30" rx="8" fill="var(--accent)"></rect></g></svg>',answer:'Breaking the ice',accept:['breaking the ice','icebreaker','ice breaking','ice-breaking']},
+    {html:'<span style="display:inline-flex;align-items:center;gap:2px;max-width:100%"><svg viewBox="0 0 130 105" aria-hidden="true" style="width:66px;height:54px;flex:0 1 auto;overflow:visible"><path d="M124 78 C92 30 52 8 8 12 C24 24 30 34 31 45 C18 42 9 46 3 56 C17 59 25 65 29 74 C17 73 9 78 5 88 C38 96 84 96 124 88 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"></path><path d="M116 76 C86 48 54 34 24 34 M112 86 C80 68 48 62 20 68 M104 66 C80 42 56 28 34 22" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"></path></svg><span style="font-size:42px;letter-spacing:.06em">TIME</span><svg viewBox="0 0 130 105" aria-hidden="true" style="width:66px;height:54px;flex:0 1 auto;overflow:visible;transform:scaleX(-1)"><path d="M124 78 C92 30 52 8 8 12 C24 24 30 34 31 45 C18 42 9 46 3 56 C17 59 25 65 29 74 C17 73 9 78 5 88 C38 96 84 96 124 88 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"></path><path d="M116 76 C86 48 54 34 24 34 M112 86 C80 68 48 62 20 68 M104 66 C80 42 56 28 34 22" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"></path></svg></span>',answer:'Time flies',accept:['time flies']},
+    {html:'<span style="display:inline-block;text-align:center"><svg viewBox="0 0 280 135" aria-hidden="true" style="display:block;width:260px;max-width:100%;height:auto"><circle cx="232" cy="30" r="19" fill="#facc15"></circle><path d="M0 58 Q35 38 70 58 T140 58 T210 58 T280 58 L280 135 L0 135 Z" fill="#38bdf8"></path><path d="M0 82 Q35 64 70 82 T140 82 T210 82 T280 82" fill="none" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"></path><path d="M0 110 Q35 92 70 110 T140 110 T210 110 T280 110" fill="none" stroke="#0369a1" stroke-width="6" stroke-linecap="round" opacity=".55"></path><path d="M58 54 L82 54 L74 68 L66 68 Z" fill="#92400e"></path><path d="M70 52 L70 24 L92 52 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" stroke-linejoin="round"></path></svg><span style="display:block;font-size:64px;line-height:1.05;margin-top:4px">🤮</span></span>',answer:'Seasick',accept:['seasick','sea sick']},
+    {html:'<span style="position:relative;display:inline-block;width:200px;height:170px"><svg viewBox="0 0 200 170" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M100 152 C40 112 14 82 14 52 C14 28 32 12 54 12 C72 12 90 22 100 40 C110 22 128 12 146 12 C168 12 186 28 186 52 C186 82 160 112 100 152 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="5" stroke-linejoin="round"></path></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:18px;font-size:34px;letter-spacing:.04em;color:#78350f">GOLD</span></span>',answer:'Heart of gold',accept:['heart of gold']}
+  ]
+},
+{
+  name: "Round 5",
+  puzzles: [
+    {html:'<span style="display:inline-flex;align-items:center;gap:8px;font-size:32px;letter-spacing:.02em">THINK<span class="drawn-box" aria-label="a square box" style="width:82px;height:82px;margin-left:0"></span></span>',answer:'Think outside the box',accept:['think outside the box','think outside box']},
+    {html:'<span style="position:relative;display:inline-block;width:168px;height:177px;max-width:100%"><svg viewBox="0 0 200 210" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M100 18 C60 8 22 28 20 66 C18 96 34 118 48 140 C58 156 62 172 68 190 C74 200 86 196 88 182 C90 166 94 156 100 150 C106 156 110 166 112 182 C114 196 126 200 132 190 C138 172 142 156 152 140 C166 118 182 96 180 66 C178 28 140 8 100 18 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="5" stroke-linejoin="round"></path></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:34px;font-size:30px;letter-spacing:.04em;color:#334155">SWEET</span></span>',answer:'Sweet tooth',accept:['sweet tooth']},
+    {html:'<span style="display:inline-block;line-height:0"><svg viewBox="0 0 200 175" aria-hidden="true" style="display:block;width:200px;max-width:100%;height:auto"><path d="M100 158 C40 116 14 86 14 56 C14 32 32 16 54 16 C72 16 90 26 100 44 C110 26 128 16 146 16 C168 16 186 32 186 56 C186 86 160 116 100 158 Z" fill="#fb7185" stroke="#e11d48" stroke-width="5" stroke-linejoin="round"></path><path d="M100 44 L86 74 L112 94 L88 118 L108 138" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></path></svg></span>',answer:'Broken heart',accept:['broken heart','brokenhearted','broken-hearted']},
+    {html:'<svg viewBox="0 0 250 130" aria-hidden="true" style="display:block;width:240px;max-width:100%;height:auto"><path d="M20 66 C64 24 186 24 230 66 C186 110 64 110 20 66 Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="5" stroke-linejoin="round"></path><path d="M20 66 C14 60 10 52 8 44" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"></path><circle cx="96" cy="67" r="27" fill="#86efac" stroke="#16a34a" stroke-width="4"></circle><circle cx="155" cy="67" r="27" fill="#86efac" stroke="#16a34a" stroke-width="4"></circle><text x="96" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="800" fill="#14532d">PEA</text><text x="155" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="800" fill="#14532d">PEA</text></svg>',answer:'Two peas in a pod',accept:['two peas in a pod','peas in a pod','two peas in the pod']},
+    {html:'<span style="display:inline-block;font-size:54px;letter-spacing:.08em;color:#16a34a">ENVY</span>',answer:'Green with envy',accept:['green with envy']},
+    {html:'<span style="position:relative;display:inline-block;width:170px;height:170px;max-width:100%"><svg viewBox="0 0 200 200" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="100" cy="100" r="90" fill="#bae6fd" stroke="#0284c7" stroke-width="5"></circle><circle cx="58" cy="66" r="12" fill="#0ea5e9"></circle><circle cx="142" cy="128" r="16" fill="#0ea5e9"></circle><circle cx="140" cy="56" r="8" fill="#0ea5e9"></circle><circle cx="62" cy="136" r="9" fill="#0ea5e9"></circle></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px;letter-spacing:.06em;color:#0c4a6e">ONCE</span></span>',answer:'Once in a blue moon',accept:['once in a blue moon','once in blue moon']},
+    {html:'<svg viewBox="0 0 260 160" aria-hidden="true" style="display:block;width:240px;max-width:100%;height:auto"><ellipse cx="118" cy="54" rx="48" ry="25" fill="#fdba74" stroke="#f97316" stroke-width="4"></ellipse><polygon points="164,54 206,30 198,54 206,78" fill="#fdba74" stroke="#f97316" stroke-width="4" stroke-linejoin="round"></polygon><circle cx="86" cy="48" r="4.5" fill="#7c2d12"></circle><path d="M76 64 Q86 70 96 64" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"></path><path d="M0 118 Q22 102 44 118 T88 118 T132 118 T176 118 T220 118 T264 118 L264 160 L0 160 Z" fill="#bae6fd"></path><path d="M0 118 Q22 102 44 118 T88 118 T132 118 T176 118 T220 118 T264 118" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"></path><path d="M14 140 Q32 132 50 140 T86 140 T122 140" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"></path></svg>',answer:'Fish out of water',accept:['fish out of water','a fish out of water']},
+    {html:'<span style="position:relative;display:inline-block;width:200px;height:132px;max-width:100%"><svg viewBox="0 0 240 150" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect x="4" y="4" width="232" height="142" rx="28" fill="#1e293b" stroke="#334155" stroke-width="4"></rect><circle cx="196" cy="40" r="18" fill="#fde68a"></circle><circle cx="206" cy="34" r="15" fill="#1e293b"></circle><circle cx="40" cy="34" r="3.5" fill="#fde68a"></circle><circle cx="66" cy="52" r="2.5" fill="#e2e8f0"></circle><circle cx="52" cy="98" r="2.5" fill="#e2e8f0"></circle><circle cx="204" cy="104" r="3" fill="#fde68a"></circle></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:12px;font-size:40px;letter-spacing:.08em;color:#f8fafc">OWL</span></span>',answer:'Night owl',accept:['night owl']},
+    {html:'<span style="position:relative;display:inline-block;width:208px;height:130px;max-width:100%"><svg viewBox="0 0 240 150" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect x="30" y="28" width="180" height="72" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="5"></rect><rect x="20" y="92" width="200" height="26" rx="10" fill="#bfdbfe" stroke="#3b82f6" stroke-width="5"></rect><rect x="8" y="74" width="28" height="46" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="5"></rect><rect x="204" y="74" width="28" height="46" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="5"></rect><rect x="34" y="118" width="14" height="16" rx="4" fill="#3b82f6"></rect><rect x="192" y="118" width="14" height="16" rx="4" fill="#3b82f6"></rect></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:30px;font-size:30px;letter-spacing:.04em;color:#1e3a8a">POTATO</span></span>',answer:'Couch potato',accept:['couch potato']},
+    {html:'<span style="display:inline-block;text-align:center;line-height:1.15"><span style="display:block;font-size:26px;letter-spacing:.06em">PRACTICE</span><span style="display:block;font-size:26px;letter-spacing:.06em">PRACTICE</span><span style="display:block;font-size:26px;letter-spacing:.06em">PRACTICE</span><span class="arrow" style="display:block;font-size:24px;line-height:1.1;margin:4px 0">↓</span><span style="display:block;font-size:44px;letter-spacing:.04em">PERFECT</span></span>',answer:'Practice makes perfect',accept:['practice makes perfect']}
+  ]
+},
+{
+  name: "Round 6",
+  puzzles: [
+    {html:'<span style="display:inline-block;text-align:center;line-height:1"><span style="display:block;font-size:34px;letter-spacing:.1em">OUT</span><span class="arrow" style="display:block;font-size:30px;line-height:1;margin:2px 0">↑</span><svg viewBox="0 0 120 110" aria-hidden="true" style="display:block;width:110px;max-width:100%;height:auto;margin:0 auto"><circle cx="60" cy="58" r="48" fill="#bae6fd" stroke="#0284c7" stroke-width="5"></circle><path d="M34 38 C44 30 56 34 58 44 C60 52 50 58 40 54 C34 50 30 44 34 38 Z" fill="#15803d"></path><path d="M72 62 C84 56 96 64 94 78 C90 90 74 92 68 82 C64 74 66 66 72 62 Z" fill="#15803d"></path><path d="M40 80 C48 74 58 78 60 86 C52 94 40 92 40 80 Z" fill="#15803d"></path></svg></span>',answer:'Out of this world',accept:['out of this world','out of the world']},
+    {html:'<span style="display:inline-block;text-align:center;line-height:1"><svg viewBox="0 0 170 112" aria-hidden="true" style="display:block;width:160px;max-width:100%;height:auto;margin:0 auto"><path d="M48 68 A22 22 0 0 1 52 28 A32 32 0 0 1 112 26 A26 26 0 0 1 124 68 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="4" stroke-linejoin="round"></path><g stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"><path d="M50 78 L44 92"></path><path d="M86 80 L80 96"></path><path d="M120 78 L114 92"></path></g></svg><span style="display:flex;justify-content:center;gap:16px;margin-top:-6px"><span style="display:inline-block;font-size:32px;letter-spacing:.04em;transform:rotate(-12deg) translateY(4px)">CAT</span><span style="display:inline-block;font-size:32px;letter-spacing:.04em;transform:rotate(10deg) translateY(12px)">DOG</span></span></span>',answer:'Raining cats and dogs',accept:['raining cats and dogs','rain cats and dogs']},
+    {html:'<span style="display:inline-flex;align-items:center;gap:8px;font-size:30px;letter-spacing:.02em"><span>TIME</span><span class="arrow">=</span><span style="display:inline-flex;align-items:center;justify-content:center;width:78px;height:46px;border-radius:10px;background:#dcfce7;border:3px solid #16a34a;color:#15803d;font-size:21px;letter-spacing:0">$100</span></span>',answer:'Time is money',accept:['time is money']},
+    {html:'<span style="position:relative;display:inline-block;width:210px;height:126px;max-width:100%"><svg viewBox="0 0 220 132" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M36 14 H184 A26 26 0 0 1 210 40 V72 A26 26 0 0 1 184 98 H92 L52 126 V98 H36 A26 26 0 0 1 10 72 V40 A26 26 0 0 1 36 14 Z" fill="#f0fdf4" stroke="#16a34a" stroke-width="5" stroke-linejoin="round"></path></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:18px;font-size:32px;letter-spacing:.05em;color:#15803d">MONEY</span></span>',answer:'Money talks',accept:['money talks']},
+    {html:'<span style="display:inline-block;text-align:center;line-height:1"><svg viewBox="0 0 170 112" aria-hidden="true" style="display:block;width:160px;max-width:100%;height:auto;margin:0 auto"><path d="M48 68 A22 22 0 0 1 52 28 A32 32 0 0 1 112 26 A26 26 0 0 1 124 68 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="4" stroke-linejoin="round"></path><g stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"><path d="M50 78 L44 92"></path><path d="M86 80 L80 96"></path><path d="M120 78 L114 92"></path></g></svg><span style="display:block;font-size:36px;letter-spacing:.05em;margin-top:2px">WEATHER</span></span>',answer:'Under the weather',accept:['under the weather']},
+    {html:'<svg viewBox="0 0 240 96" aria-hidden="true" style="display:block;width:230px;max-width:100%;height:auto"><path d="M12 48 Q50 12 88 48 Q50 84 12 48 Z" fill="#ffffff" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"></path><circle cx="62" cy="48" r="15" fill="#0ea5e9"></circle><circle cx="67" cy="44" r="5" fill="#0f172a"></circle><path d="M152 48 Q190 12 228 48 Q190 84 152 48 Z" fill="#ffffff" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"></path><circle cx="178" cy="48" r="15" fill="#0ea5e9"></circle><circle cx="173" cy="44" r="5" fill="#0f172a"></circle><g fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M108 48 H132"></path><path d="M116 40 L108 48 L116 56"></path><path d="M124 40 L132 48 L124 56"></path></g></svg>',answer:'See eye to eye',accept:['see eye to eye','eye to eye']},
+    {html:'<span style="display:inline-block;text-align:center;line-height:1.15"><span style="display:block;font-size:28px;letter-spacing:.16em;color:#16a34a">WORM</span><span class="arrow" style="display:block;font-size:28px;line-height:1;margin:4px 0">↓</span><span style="display:block;font-size:48px;letter-spacing:.06em">BOOK</span></span>',answer:'Bookworm',accept:['bookworm','book worm','book-worm']},
+    {html:'<span style="display:inline-flex;align-items:center;gap:10px;font-size:42px;letter-spacing:.04em">PINE<svg viewBox="0 0 90 104" aria-hidden="true" style="width:66px;height:76px;flex:0 0 auto;overflow:visible"><path d="M45 34 C30 16 10 24 10 50 C10 78 30 96 45 92 C60 96 80 78 80 50 C80 24 60 16 45 34 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round"></path><path d="M45 34 C45 24 48 14 56 8" fill="none" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round"></path><path d="M50 20 C62 8 78 10 82 14 C74 26 60 28 50 20 Z" fill="#22c55e" stroke="#15803d" stroke-width="3" stroke-linejoin="round"></path><path d="M26 48 C28 42 34 38 40 40" fill="none" stroke="#fca5a5" stroke-width="4" stroke-linecap="round"></path></svg></span>',answer:'Pineapple',accept:['pineapple','pine apple']},
+    {html:'<span style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 200 165" aria-hidden="true" style="width:72px;height:60px;overflow:visible"><path d="M100 152 C40 112 14 82 14 52 C14 28 32 12 54 12 C72 12 90 22 100 40 C110 22 128 12 146 12 C168 12 186 28 186 52 C186 82 160 112 100 152 Z" fill="#fb7185" stroke="#e11d48" stroke-width="6" stroke-linejoin="round"></path></svg><span class="arrow" style="font-size:38px;line-height:1">↔</span><svg viewBox="0 0 200 165" aria-hidden="true" style="width:72px;height:60px;overflow:visible"><path d="M100 152 C40 112 14 82 14 52 C14 28 32 12 54 12 C72 12 90 22 100 40 C110 22 128 12 146 12 C168 12 186 28 186 52 C186 82 160 112 100 152 Z" fill="#fb7185" stroke="#e11d48" stroke-width="6" stroke-linejoin="round"></path></svg></span>',answer:'Heart to heart',accept:['heart to heart','heart-to-heart']},
+    {html:'<span style="position:relative;display:inline-block;width:196px;height:124px;max-width:100%"><svg viewBox="0 0 216 136" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M10 66 Q34 48 58 66 T106 66 T154 66 T202 66 L202 100 Q184 120 154 100 Q130 120 106 100 Q82 120 58 100 Q34 120 10 100 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="5" stroke-linejoin="round"></path></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:34px;font-size:30px;letter-spacing:.04em;color:#b91c1c">HOT</span></span>',answer:'In hot water',accept:['in hot water']}
   ]
 }
 ];
@@ -143,13 +215,14 @@ function render(){
   });
 
   $("bar").style.width = (solved.length / set.puzzles.length * 100) + "%";
-  $("where").textContent = set.name + " · Kartu " + (state.index+1) + " dari " + set.puzzles.length;
-  $("score").textContent = solved.length + " dilihat";
+  $("where").textContent = set.name + " · Card " + (state.index+1) + " of " + set.puzzles.length;
+  $("score").textContent = solved.length + " revealed";
   $("puzzle").innerHTML = p.html;
   $("answer").textContent = state.revealed ? p.answer : "";
   $("reveal").disabled = state.revealed;
   $("reveal").textContent = state.revealed ? "Answer revealed" : "Reveal answer";
   $("dots").textContent = set.puzzles.map((_,i)=>solved.includes(i)?"●":(i===state.index?"◉":"○")).join("");
+  $("back").disabled = state.index === 0;
 }
 
 $("reveal").onclick = () => {
@@ -158,37 +231,106 @@ $("reveal").onclick = () => {
   state.revealed = true;
   save();
 };
+const card = $("card");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let swipeStart = null;
+let animating = false;
+
+function resetCardPosition(){
+  card.classList.remove("dragging");
+  card.style.transform = "";
+  card.style.opacity = "";
+}
+function transitionTo(change, direction){
+  if(animating) return;
+  if(reduceMotion.matches){
+    change();
+    save();
+    resetCardPosition();
+    return;
+  }
+  animating = true;
+  card.classList.remove("dragging");
+  card.style.transform = `translateX(${direction * 110}%) rotate(${direction * 4}deg)`;
+  card.style.opacity = "0";
+  window.setTimeout(() => {
+    change();
+    save();
+    card.style.transition = "none";
+    card.style.transform = `translateX(${-direction * 42}px)`;
+    card.style.opacity = "0";
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        card.style.transition = "";
+        card.style.transform = "";
+        card.style.opacity = "";
+        window.setTimeout(() => { animating = false; }, 280);
+      });
+    });
+  }, 220);
+}
 function goNext(){
   const total = SETS[state.set].puzzles.length;
-  state.index = state.index === total-1 ? 0 : state.index+1;
-  state.revealed = false;
-  save();
+  transitionTo(() => {
+    state.index = state.index === total-1 ? 0 : state.index+1;
+    state.revealed = false;
+  }, -1);
 }
 function goBack(){
-  if(state.index === 0) return;
-  state.index--;
-  state.revealed = false;
-  save();
+  if(state.index === 0){
+    resetCardPosition();
+    return;
+  }
+  transitionTo(() => {
+    state.index--;
+    state.revealed = false;
+  }, 1);
 }
-let swipeStart = null;
-const card = $("card");
 card.addEventListener("pointerdown", e => {
-  if(e.target.closest("button")) return;
-  swipeStart = {x:e.clientX, y:e.clientY};
+  if(animating || e.target.closest("button")) return;
+  swipeStart = {x:e.clientX, y:e.clientY, id:e.pointerId};
+  card.setPointerCapture?.(e.pointerId);
+  card.classList.add("dragging");
 });
-card.addEventListener("pointerup", e => {
-  if(!swipeStart) return;
+card.addEventListener("pointermove", e => {
+  if(!swipeStart || e.pointerId !== swipeStart.id) return;
+  const dx = e.clientX - swipeStart.x;
+  const dy = e.clientY - swipeStart.y;
+  if(Math.abs(dx) < Math.abs(dy)) return;
+  card.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+  card.style.opacity = String(1 - Math.min(Math.abs(dx) / 520, .28));
+});
+function finishSwipe(e){
+  if(!swipeStart || e.pointerId !== swipeStart.id) return;
   const dx = e.clientX - swipeStart.x;
   const dy = e.clientY - swipeStart.y;
   swipeStart = null;
-  if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+  if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy)){
+    resetCardPosition();
+    return;
+  }
   if(dx < 0) goNext(); else goBack();
+}
+card.addEventListener("pointerup", finishSwipe);
+card.addEventListener("pointercancel", () => {
+  swipeStart = null;
+  resetCardPosition();
 });
-card.addEventListener("pointercancel", () => { swipeStart = null; });
 $("reset").onclick = () => {
+  const hasProgress = Object.values(state.solved || {}).some(a => a && a.length) || state.revealed || state.index > 0;
+  if(hasProgress && !confirm("Reset all rounds? This clears every revealed and solved card on this device. This cannot be undone.")) return;
   state = {set:state.set,index:0,revealed:false,solved:{}};
   save();
 };
+$("back").onclick = () => goBack();
+$("next").onclick = () => goNext();
+document.addEventListener("keydown", e => {
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target;
+  if(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if(e.key === "ArrowRight"){ e.preventDefault(); goNext(); }
+  else if(e.key === "ArrowLeft"){ e.preventDefault(); goBack(); }
+});
 
 render();
 

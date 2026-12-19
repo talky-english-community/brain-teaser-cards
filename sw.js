@@ -1,10 +1,11 @@
-const CACHE = "kartu-brain-teaser-v8";
+const CACHE = "kartu-brain-teaser-v20";
 const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./logo.webp"
 ];
 
 self.addEventListener("install", event => {
